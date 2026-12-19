@@ -1,0 +1,53 @@
+{
+  // My debug setup for studying the agent (docs/study-path.md, Step 3 and 4).
+  // Pick a configuration in the Run and Debug panel (Cmd+Shift+D), then press F5.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // One conversation through the CLI: the shortest path through the whole agent.
+      // Java analogy: a JUnit "Debug" run of a single main() method.
+      "name": "Agent: one conversation (fake model, no API key)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.cli",
+      "args": ["My order #4521 hasn't arrived and I think I was charged twice."],
+      "env": {
+        "LLM_PROVIDER": "fake",
+        // Prints the spans to the terminal so I can match each one to a line of loop.py.
+        "TRACE_TO_CONSOLE": "true"
+      },
+      "console": "integratedTerminal",
+      // false = also step into library code (anthropic SDK, OpenTelemetry). Keep true until needed.
+      "justMyCode": true
+    },
+    {
+      // Same conversation, but with the real Claude model. Needs ANTHROPIC_API_KEY in .env.
+      "name": "Agent: one conversation (real Claude)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.cli",
+      "args": ["My order #4521 hasn't arrived and I think I was charged twice."],
+      "env": {
+        "LLM_PROVIDER": "anthropic",
+        "TRACE_TO_CONSOLE": "true"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      // Boots the FastAPI server (the "boot up" case). Java analogy: debugging a Spring Boot app.
+      // No --reload here: the reloader starts a child process and the debugger would lose it.
+      "name": "API server: boot up (fake model)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--port", "8000"],
+      "env": {
+        "LLM_PROVIDER": "fake",
+        "TRACE_TO_CONSOLE": "true"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
