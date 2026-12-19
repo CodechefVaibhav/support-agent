@@ -1,6 +1,6 @@
 """The agent loop, written by hand.
 
-This is the heart of every agent and the thing frameworks hide from you:
+This is the heart of every agent and the thing frameworks hide from me:
 
     while not done:
         response = model(system, tools, conversation)     # reason
@@ -11,7 +11,7 @@ This is the heart of every agent and the thing frameworks hide from you:
             done = True                                    # answer
 
 Phase 5 rebuilds this as a LangGraph state machine. Reading this version first makes it
-obvious what the graph is doing for you.
+obvious what the graph is doing for me.
 
 Every step is wrapped in an OpenTelemetry span, so one request becomes one trace:
     agent.request

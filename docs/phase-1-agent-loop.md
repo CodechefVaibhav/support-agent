@@ -2,7 +2,7 @@
 
 Phase 1 builds the smallest real agent: an HTTP endpoint, a model, two tools, and the
 loop that ties them together, with every step traced. No agent framework yet, on purpose.
-When Phase 5 moves to LangGraph, you will know exactly what the graph does for you.
+When Phase 5 moves to LangGraph, I will know exactly what the graph does for me.
 
 ## Which lifecycle steps exist now
 
@@ -41,7 +41,7 @@ return "step limit reached"
 
 Things worth noticing, because each one is a real production bug when missed:
 
-- **The model never runs anything.** It returns a *request* to call `get_order`. Our code
+- **The model never runs anything.** It returns a *request* to call `get_order`. My code
   decides whether to run it. Phase 3 puts a permission policy exactly here.
 - **All tool results go back in one message,** each matched to its call by `tool_use_id`.
 - **Failed tools are reported, not dropped.** The result carries `is_error: true` so the

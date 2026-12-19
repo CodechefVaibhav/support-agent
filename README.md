@@ -1,7 +1,7 @@
 # support-agent
 
-A customer-support AI agent built in the open, one layer at a time, to show what an
-industrial-grade agent is made of: guardrails, routing without the LLM, memory and RAG on
+A customer-support AI agent I am building one layer at a time, to learn what an
+industry-grade agent is made of: guardrails, routing without the LLM, memory and RAG on
 pgvector, tools over MCP, LangGraph orchestration with checkpoints and human approval,
 OpenTelemetry tracing into Langfuse, and evals in CI.
 
@@ -41,7 +41,7 @@ Tracing (OpenTelemetry -> Langfuse) wraps every step. Evals replay the pipeline 
 
 Each phase adds a page in [`docs/`](docs/) that explains what changed.
 
-**Learning this repo?** Follow [`docs/study-path.md`](docs/study-path.md): what to read, run, change and observe, in order. [`docs/journal.md`](docs/journal.md) records every decision so far.
+**My study order:** [`docs/study-path.md`](docs/study-path.md) lists what I read, run, change and observe, in order. [`docs/journal.md`](docs/journal.md) records every decision so far.
 
 ## Quick start
 

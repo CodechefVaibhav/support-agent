@@ -1,13 +1,13 @@
 # Build journal
 
-Decisions and events in order, so anyone (or any Claude session) can pick up the work with
+Decisions and events in order, so I (or any Claude session working for me) can pick up the work with
 full context. Newest at the bottom. Dates are 2026.
 
 ## 19 Dec: goal and plan
 
-- Goal: learn how an AI agent works end to end by building one, step by step. Learning
-  comes first; the repo is the by-product.
-- Learner background: 15 years of Java. Code is in Python; explanations use Java analogies.
+- Goal: I want to learn how to build industry-grade AI agents by building one, step by
+  step. Learning comes first; the repo is the by-product.
+- My background: 15 years of Java. Code is in Python; explanations use Java analogies.
 - Learning guide (concepts, the 16-step lifecycle, KV cache, CoALA memory, LangGraph,
   observability, harness choice, phase plan): https://claude.ai/artifact/Qo7ZtzDGPGGaoFxX1f57HS
 - Running example: a support agent for an online store. Ticket: "My order #4521 hasn't
@@ -15,7 +15,7 @@ full context. Newest at the bottom. Dates are 2026.
 - Stack: FastAPI, Anthropic SDK (Claude Opus 5.5), LangGraph from Phase 5, Postgres +
   pgvector from Phase 4, MCP servers for tools from Phase 3, OpenTelemetry to Langfuse,
   pytest evals.
-- Harness: our own, so every step is visible. Model kept swappable behind `LLMClient`;
+- Harness: my own, so every step is visible. Model kept swappable behind `LLMClient`;
   an open-weight model (DeepSeek, Qwen) can be added later via vLLM or Ollama.
 - One pull request per phase. Each phase updates `docs/study-path.md` and this journal.
 
@@ -33,4 +33,15 @@ full context. Newest at the bottom. Dates are 2026.
   records one span per model call itself.
 - Verified: tests pass locally and in CI; offline run with the fake model answers the
   #4521 ticket. Not yet verified: a run against the real Claude API and a live Langfuse UI.
-- Status: PR open, CI green, waiting for the learner to study it before merging.
+- Status: PR open, CI green, waiting for me to study it before I merge it.
+
+## 19 Dec: my working rules (permanent)
+
+- I am building this agent to learn how to build industry-grade AI agents. The goal is
+  to learn, not to impress, so I must understand every step, including the code.
+- Claude never commits, pushes or merges for me. I commit manually, and Claude gives me
+  the git commands in order.
+- Everything written in commands, docs and markdown is in my first person ("I", Vaibhav
+  Kashyap), not "you" and not Claude's voice.
+- Recorded in `CLAUDE.md` so every session follows them. Applied to the Phase 1 PR by
+  rewriting `CLAUDE.md`, `README.md`, `docs/` and two comments in `app/agent/loop.py`.
