@@ -41,6 +41,8 @@ Tracing (OpenTelemetry -> Langfuse) wraps every step. Evals replay the pipeline 
 
 Each phase adds a page in [`docs/`](docs/) that explains what changed.
 
+**Learning this repo?** Follow [`docs/study-path.md`](docs/study-path.md): what to read, run, change and observe, in order. [`docs/journal.md`](docs/journal.md) records every decision so far.
+
 ## Quick start
 
 Requires Python 3.12+.
