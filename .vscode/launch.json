@@ -4,6 +4,22 @@
   "version": "0.2.0",
   "configurations": [
     {
+      // Debug version of this terminal command:
+      //   TRACE_TO_CONSOLE=true LLM_PROVIDER=fake python -m app.cli "Where is order 4521?"
+      // "module" is python -m, "args" are the arguments after it, "env" are the VAR=value prefixes.
+      "name": "Agent: Where is order 4521? (fake model, console trace)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "app.cli",
+      "args": ["Where is order 4521?"],
+      "env": {
+        "LLM_PROVIDER": "fake",
+        "TRACE_TO_CONSOLE": "true"
+      },
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
       // One conversation through the CLI: the shortest path through the whole agent.
       // Java analogy: a JUnit "Debug" run of a single main() method.
       "name": "Agent: one conversation (fake model, no API key)",

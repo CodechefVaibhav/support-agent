@@ -45,3 +45,14 @@ full context. Newest at the bottom. Dates are 2026.
   Kashyap), not "you" and not Claude's voice.
 - Recorded in `CLAUDE.md` so every session follows them. Applied to the Phase 1 PR by
   rewriting `CLAUDE.md`, `README.md`, `docs/` and two comments in `app/agent/loop.py`.
+
+## 20 Dec: debugging and the lifecycle page
+
+- I stepped through one conversation ("Where is order 4521?") in the VS Code debugger with
+  `.vscode/launch.json`, and wrote the walkthrough as Step 3b in `docs/study-path.md`.
+- Lesson: a breakpoint on a `def` or `class` line fires once at import time, not on each
+  call. Put it on the first line of the body. F10 steps over a call, F11 steps into it.
+- Where the tool name comes from: the model returns it in `response.tool_calls`; the loop
+  never chooses it. The loop passes `call.name` to `ToolRegistry.execute`.
+- Added `docs/lifecycle.md` with the 16 steps, the diagram, and which step lives where in
+  Phase 1. Linked from the README, `CLAUDE.md` and the study path.

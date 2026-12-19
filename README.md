@@ -39,7 +39,7 @@ Tracing (OpenTelemetry -> Langfuse) wraps every step. Evals replay the pipeline 
 | 6 | Output guardrails, prompt-injection tests, audit log | planned |
 | 7 | Scenario evals with rule and LLM graders, run on every PR | planned |
 
-Each phase adds a page in [`docs/`](docs/) that explains what changed.
+Each phase adds a page in [`docs/`](docs/) that explains what changed. The 16 lifecycle steps I number everything by are in [`docs/lifecycle.md`](docs/lifecycle.md).
 
 **My study order:** [`docs/study-path.md`](docs/study-path.md) lists what I read, run, change and observe, in order. [`docs/journal.md`](docs/journal.md) records every decision so far.
 

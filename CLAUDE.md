@@ -35,7 +35,7 @@ Read these before doing anything:
 
 - One pull request per phase. Do not start the next phase or merge a PR until I say so.
 - Every phase updates `docs/study-path.md` (read, run, change, observe steps) and appends to `docs/journal.md`, both in my first-person voice.
-- When explaining or changing code, say which lifecycle step it belongs to (steps 0 to 15 in `docs/phase-1-agent-loop.md` and the learning guide).
+- When explaining or changing code, say which lifecycle step it belongs to (steps 0 to 15 are defined in `docs/lifecycle.md`; `docs/phase-1-agent-loop.md` shows which exist so far).
 - Prefer clear, commented code over clever code. Comments explain *why*.
 - Tests never call the network or a real model: use `ScriptedLLM` / `RuleBasedLLM` from `app/llm/fake.py`.
 

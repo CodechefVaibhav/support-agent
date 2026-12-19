@@ -16,7 +16,7 @@ where the learning is.
 Read the learning guide, sections "The running example" and "The request lifecycle, in
 call order": https://claude.ai/artifact/Qo7ZtzDGPGGaoFxX1f57HS
 
-Then read `docs/phase-1-agent-loop.md`. It says which of the 16 lifecycle steps exist so far.
+Then read `docs/lifecycle.md` (the 16 steps and the diagram), and then `docs/phase-1-agent-loop.md`. It says which of the 16 lifecycle steps exist so far.
 
 Check myself: which steps run before the model is ever called? Which step is the only
 one where the model controls the flow?
@@ -57,12 +57,47 @@ Then read the tests in `tests/test_agent_loop.py`. Each test is one behaviour of
 stated precisely. `test_runs_tools_then_answers` shows the exact message shapes sent on
 the second model call.
 
+### Step 3b. Watch one conversation in the VS Code debugger (30 min)
+
+The lifecycle steps (0 to 15) are listed in `docs/lifecycle.md` (explained in the learning guide,
+in the table "The request lifecycle, in call order"). This table says where each Phase 1 step lives in the code. I
+set a breakpoint on each row and watch the state change. Line numbers drift, so the
+method name is the anchor.
+
+| Lifecycle step                              | Where (method, about this line)                                                                                | What I look at when it stops                                                                                          |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Boot up                                     | `app/cli.py` `main`, `build_agent` (22)                                                                        | F11 into `build_agent` to see `SupportAgent` wired from an LLM client and the tool registry, like Spring wiring beans |
+| 0. Ingress + trace start                    | `SupportAgent.run` (71)                                                                                        | The root span `agent.request` opens here                                                                              |
+| 4. Prompt build                             | `SupportAgent._loop`, `self._tools.specs()` (90)                                                               | `tool_specs` is sorted by name: why does that matter for caching?                                                     |
+| 6. Reason                                   | `SupportAgent._loop`, `self._call_llm(...)` (95), then `RuleBasedLLM.complete` in `app/llm/fake.py` (65, the first line inside the method; line 64 is the `def` and only fires once at import)       | `iteration`, `len(messages)`, then `response.stop_reason` after F10                                                   |
+| 8. Act                                      | `SupportAgent._loop`, `self._run_tool(...)` (102), then `ToolRegistry.execute` in `app/tools/registry.py` (62) | `name` and `arguments`: the model only asked, my code runs it                                                         |
+| 9. Observe                                  | `SupportAgent._loop`, `messages.append(...)` (104)                                                             | `messages` grew by one user message holding all the tool results                                                      |
+| 13. Memory write-back (working memory only) | `SupportAgent._loop`, `self._sessions.save(...)` (109)                                                         | Reached only on a complete turn, never on a step-limit stop                                                           |
+| 14. Response                                | `SupportAgent.run` returning the `AgentResult`                                                                 | `answer`, `iterations`, `tools_used`, `trace_id`                                                                      |
+
+Not in Phase 1 yet: step 7 (tool guardrail, Phase 3). The "unknown tool" and "missing
+argument" checks in `ToolRegistry.execute` are only an early version of it.
+
+How I run it:
+1. Trust the folder, and pick `./.venv/bin/python` with "Python: Select Interpreter".
+2. Open Run and Debug (Cmd+Shift+D), pick "Agent: one conversation (fake model, no API
+   key)" from `.vscode/launch.json`, and press F5. Do not use the editor's play button:
+   that runs one file by itself.
+3. Before each stop I write down what I expect. F5 continues, F10 steps over, F11 steps in.
+4. Panels: Call Stack (which class and method), Variables (`iteration`, `messages`,
+   `response.stop_reason`), Debug Console (evaluate `len(messages)`).
+
+What I expect for the #4521 ticket: `iteration` 1, the model asks for both tools, they run,
+`messages` goes from 1 to 3 entries, then `iteration` 2 returns `end_turn` and the session
+is saved. To watch a failing tool, I change the question to "Where is order 9999?" and
+stop at `ToolRegistry.execute`.
+
 ### Step 4. Change things and observe (60 to 90 min)
 
 I do these in order and undo each change after (`git checkout -- .`).
 
 1. **See the trace.** Run with `TRACE_TO_CONSOLE=true LLM_PROVIDER=fake python -m app.cli "Where is order 4521?"`.
-   Find the four spans. Which is the parent of the others? Match each to a line in `loop.py`.
+	   Find the four spans. Which is the parent of the others? Match each to a line in `loop.py`.
 2. **Hit the circuit breaker.** Run with `MAX_AGENT_ITERATIONS=1`. Predict the answer first.
    Why does the loop not save this turn to the session?
 3. **Watch a tool fail.** Run `"Where is order 9999?"`. Find where `is_error` is set and
