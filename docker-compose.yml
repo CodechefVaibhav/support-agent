@@ -1,0 +1,12 @@
+# Phase 1: just the API. Postgres + pgvector joins in Phase 4, MCP servers in Phase 3.
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      # Inside the container, reach a langfuse-lite server running on the host.
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ${OTEL_EXPORTER_OTLP_TRACES_ENDPOINT_DOCKER:-http://host.docker.internal:3000/api/public/otel/v1/traces}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
